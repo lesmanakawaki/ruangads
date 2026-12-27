@@ -1,8 +1,0 @@
-{
-  "name": "Remix Ruang Ads",
-  "description": "Ruang Ads membantu seller fashion yang berjualan di marketplace mempelajari Meta Ads untuk mendatangkan calon pembeli langsung ke WhatsApp.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
-}
