@@ -243,7 +243,7 @@ export function PortfolioSection() {
           <Reveal delayMs={70} className="mt-8">
             <div className="overflow-hidden rounded-2xl border border-white/[0.1] bg-[#141414]">
               {mentorImgFailed ? (
-                <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 p-8 text-center">
+                <div className="flex aspect-[623/748] w-full flex-col items-center justify-center gap-3 p-8 text-center">
                   <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FF6B2B]/15 text-[#FF6B2B]">
                     <UserCheck className="h-8 w-8" />
                   </div>
@@ -254,10 +254,12 @@ export function PortfolioSection() {
                 <img
                   src={MENTOR_PROFILE.imageSrc}
                   alt={MENTOR_PROFILE.imageAlt}
+                  width={1246}
+                  height={1496}
                   loading="lazy"
                   referrerPolicy="no-referrer"
                   onError={() => setMentorImgFailed(true)}
-                  className="aspect-[4/3] w-full object-cover object-top"
+                  className="block h-auto w-full"
                 />
               )}
 

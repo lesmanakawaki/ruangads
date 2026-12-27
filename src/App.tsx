@@ -346,7 +346,7 @@ export default function App() {
           timer={timer}
           voucherApplied={voucherApplied}
           verifiedVoucher={appliedVoucher}
-          onGetAccess={handleGetAccess}
+          onGetAccess={handleGoToCheckout}
           onOpenWhatsApp={() => handleOpenWhatsApp()}
         />
       </main>

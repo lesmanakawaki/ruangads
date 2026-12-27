@@ -17,11 +17,12 @@ import {
   WHATSAPP_CONSULTATION_HIGHLIGHT,
 } from './ruangAds';
 
-test('value stack estimated values sum accurately to Rp580.000 with Rp149.000 -> Rp99.000 via RAV50', () => {
+test('value stack estimated values sum accurately to Rp1.950.000 with Rp149.000 -> Rp99.000 via RAV50', () => {
   const sum = VALUE_STACK_ITEMS.reduce((acc, item) => acc + item.estimatedValue, 0);
-  assert.equal(sum, 580000);
-  assert.equal(PRICING.estimatedValueTotal, 580000);
-  assert.equal(PRICING.estimatedValueTotalLabel, 'Rp580.000');
+  assert.equal(VALUE_STACK_ITEMS.length, 6);
+  assert.equal(sum, 1950000);
+  assert.equal(PRICING.estimatedValueTotal, 1950000);
+  assert.equal(PRICING.estimatedValueTotalLabel, 'Rp1.950.000');
   assert.equal(PRICING.compareAtPrice, 0);
   assert.equal(PRICING.normalPrice, 149000);
   assert.equal(PRICING.promoPrice, 99000);
@@ -54,10 +55,12 @@ test('copywriting enforces brand/persona rules (no Agan Collection, no praktisi 
 
   assert.equal(/agan\s*collection/i.test(blob), false);
   assert.equal(/praktisi\s*meta\s*ads/i.test(blob), false);
+  assert.equal(/bukan\s*profit/i.test(blob), false);
   assert.equal(/\bsaya\b/i.test(blob), false);
   assert.equal(/\banda\b/i.test(blob), false);
   assert.equal(MENTOR_PROFILE.role, 'Business Owner');
   assert.equal(MENTOR_PROFILE.highlight, '~9 Tahun Menjalankan Bisnis Fashion');
+  assert.equal(MENTOR_PROFILE.pillars[2]?.value, 'Rp300–400 Juta');
   assert.equal(BONUS_SHIPPING_PROFIT.highlightAmount, 'Rp8–10 JUTA/BULAN');
   assert.equal(
     FOLLOWER_HIGHLIGHT.headline,

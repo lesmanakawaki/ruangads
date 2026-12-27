@@ -13,7 +13,6 @@ import {
   Lock,
   MessageCircle,
   PlayCircle,
-  Ticket,
   Truck,
   X,
 } from 'lucide-react';
@@ -187,7 +186,7 @@ export function PricingSection({
             </div>
           </Reveal>
 
-          {/* Section 8 & 9: Combined Facilities + Value Stack (Rp580.000) -> Rp149.000 -> Timer RAV50 -> Rp99.000 */}
+          {/* Section 8 & 9: Combined Facilities + Value Stack (Rp1.950.000) -> Rp149.000 -> Timer RAV50 -> Rp99.000 */}
           <Reveal delayMs={60}>
             <div className="overflow-hidden rounded-2xl border border-white/[0.12] border-t-[3px] border-t-[#FF6B2B] bg-[#141414] p-5 shadow-pricing sm:p-7">
               <div className="text-center">
@@ -195,7 +194,7 @@ export function PricingSection({
                   Daftar Fasilitas &amp; Estimasi Nilai
                 </p>
                 <h3 className="mt-2 text-balance text-[clamp(1.3rem,5vw,1.65rem)] font-extrabold leading-[1.2] tracking-[-0.025em] text-[#F5F5F5]">
-                  LIHAT APA SAJA YANG BAKAL LO DAPATKAN DI RUANG ADS!
+                  TOTAL NILAI MATERI DAN BONUS HAMPIR Rp2 JUTA!
                 </h3>
               </div>
 
@@ -203,25 +202,37 @@ export function PricingSection({
               <ul className="mt-6 divide-y divide-white/[0.08] rounded-xl border border-white/[0.08] bg-[#0E0E0E] px-4">
                 {VALUE_STACK_ITEMS.map((item) => {
                   const Icon = iconMap[item.type];
-                  const isBonus = item.type === 'bonus';
+                  const isHighlighted = item.type === 'bonus' || item.type === 'whatsapp';
                   return (
                     <li
                       key={item.title}
-                      className="flex items-start gap-3 py-3.5"
+                      className={`flex items-start gap-3 py-3.5 ${
+                        isHighlighted ? '-mx-4 bg-[#19100B]/70 px-4' : ''
+                      }`}
                     >
-                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#181818] text-[#FF6B2B]">
+                      <span
+                        className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-[#FF6B2B] ${
+                          isHighlighted
+                            ? 'border-[#FF6B2B]/45 bg-[#FF6B2B]/15'
+                            : 'border-white/10 bg-[#181818]'
+                        }`}
+                      >
                         <Icon className="h-4 w-4" />
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-baseline justify-between gap-2">
                           <p
                             className={`text-sm font-bold leading-snug ${
-                              isBonus ? 'text-[#FF8A4C]' : 'text-[#F5F5F5]'
+                              isHighlighted ? 'text-[#FF8A4C]' : 'text-[#F5F5F5]'
                             }`}
                           >
                             {item.title}
                           </p>
-                          <span className="shrink-0 text-right text-xs font-extrabold text-[#E5E5E5] tabular-nums sm:text-[13px]">
+                          <span
+                            className={`shrink-0 text-right text-xs font-extrabold tabular-nums sm:text-[13px] ${
+                              isHighlighted ? 'text-[#FF8A4C]' : 'text-[#E5E5E5]'
+                            }`}
+                          >
                             {item.estimatedValueLabel}
                           </span>
                         </div>
@@ -237,7 +248,7 @@ export function PricingSection({
               {/* Total Estimasi Nilai (NOT crossed-out normal price) */}
               <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-white/[0.1] bg-[#191919] px-4 py-3">
                 <span className="text-xs font-extrabold tracking-[0.08em] text-[#CCCCCC] uppercase">
-                  Total Estimasi Nilai
+                  TOTAL ESTIMASI NILAI
                 </span>
                 <span className="text-base font-extrabold text-white tabular-nums">
                   {PRICING.estimatedValueTotalLabel}
@@ -245,119 +256,113 @@ export function PricingSection({
               </div>
 
               <p className="mt-2 text-center text-[11px] leading-relaxed text-[#9E9E9E]">
-                Rp580.000 adalah estimasi nilai materi dan fasilitas dalam paket—bukan harga normal yang pernah berlaku.
+                {PRICING.estimatedValueTotalLabel} adalah Estimasi Nilai seluruh materi, konsultasi, dan bonus dalam paket—bukan harga normal yang pernah berlaku terpisah.
               </p>
 
-              {/* 1. Harga Khusus Ruang Ads Rp149.000 — langsung di bawah Estimasi Nilai */}
-              <div className="mt-5 rounded-xl border border-white/[0.12] bg-[#191919] px-4 py-5 text-center">
-                <p className="text-[11px] font-extrabold tracking-[0.16em] text-[#FF8A4C] uppercase">
-                  Harga Khusus Ruang Ads
+              <p className="mt-3.5 text-center text-sm leading-relaxed text-[#CCCCCC]">
+                Gue nggak akan minta lo bayar {PRICING.estimatedValueTotalLabel}.{' '}
+                <span className="block sm:inline">
+                  Bahkan 10%-nya, <strong className="font-bold text-white">Rp195.000</strong>, juga nggak.
+                </span>
+              </p>
+
+              {/* 1. HARGA AKSES RUANG ADS: Rp149.000 */}
+              <div className="mt-4 rounded-xl border border-white/[0.1] bg-[#0E0E0E] px-4 py-5 text-center">
+                <p className="text-[11px] font-extrabold tracking-[0.18em] text-[#9E9E9E] uppercase">
+                  HARGA AKSES RUANG ADS
                 </p>
                 <p
-                  className={`mt-2 text-[clamp(2.15rem,8.5vw,2.85rem)] font-extrabold leading-none tracking-[-0.03em] tabular-nums ${
+                  className={`mt-2 text-[clamp(2.5rem,10vw,3.4rem)] font-extrabold leading-none tracking-[-0.03em] tabular-nums ${
                     effectiveDiscountActive
-                      ? 'text-[#9E9E9E] line-through decoration-[#FF6B2B]/80 decoration-2'
-                      : 'text-white'
+                      ? 'text-[#9E9E9E] line-through decoration-[#CCCCCC]/80 decoration-2'
+                      : 'text-orange-gradient'
                   }`}
                 >
                   {PRICING.normalPriceLabel}
                 </p>
-                <p className="mt-3 text-sm leading-[1.65] text-[#E5E5E5]">
-                  Nggak perlu bayar seharga estimasi fasilitasnya. Cukup{' '}
-                  <strong className="font-bold text-white">sekali bayar {PRICING.normalPriceLabel}</strong>, lo langsung dapat semua materi, video tutorial, template campaign, bonus strategi ongkir, sampai akses konsultasi WA gratis.
+                <p className="mt-3 text-xs leading-relaxed text-[#CCCCCC]">
+                  Sekali bayar, akses <strong className="font-bold text-white">SELAMANYA</strong> · termasuk materi, bonus ongkir &amp; konsultasi WA gratis
                 </p>
-                <p className="mt-2 text-xs font-semibold text-[#9E9E9E]">
-                  Jauh lebih hemat dibanding boncos nyoba iklan sendirian tanpa arah.
-                </p>
-                {effectiveDiscountActive && (
-                  <p className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#FF6B2B]/15 px-3 py-1.5 text-[11px] font-extrabold whitespace-nowrap text-[#FF8A4C]">
-                    <Ticket className="h-3.5 w-3.5 shrink-0 text-[#FF6B2B]" />
-                    <span>Potong {activeDiscountLabel} lagi di bawah ↓</span>
-                  </p>
-                )}
               </div>
 
-              {/* 2. Timer Voucher RAV50 (15 menit auto-reset) */}
-              <div className="mt-4 rounded-xl border border-[#FF6B2B]/25 bg-[#1B1009] p-4 text-center">
-                <p className="inline-flex items-center justify-center gap-1.5 text-[11px] font-extrabold tracking-[0.14em] text-[#FF8A4C] uppercase">
-                  <Clock className="h-3.5 w-3.5 shrink-0 text-[#FF6B2B]" />
-                  <span>Lebih hemat pakai voucher {VOUCHER.code}</span>
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#CCCCCC]">
-                  Mumpung promo masih aktif, lo bisa klaim potongan tambahan{' '}
-                  <strong className="font-extrabold text-white">{VOUCHER.discountLabel}</strong>{' '}
-                  sebelum timer ini berakhir.
-                </p>
-
-                <div className="mt-3 flex items-center justify-center gap-2.5">
-                  <div className="min-w-[66px] rounded-xl border border-white/10 bg-[#141414] px-3 py-2">
-                    <span className="block text-2xl font-extrabold leading-none text-[#FF6B2B] tabular-nums">
-                      {timer.minutes}
-                    </span>
-                    <span className="mt-1 block text-[10px] font-bold tracking-wider text-[#9E9E9E] uppercase">
-                      Menit
-                    </span>
-                  </div>
-                  <span className="text-xl font-extrabold text-[#FF6B2B]">:</span>
-                  <div className="min-w-[66px] rounded-xl border border-white/10 bg-[#141414] px-3 py-2">
-                    <span className="block text-2xl font-extrabold leading-none text-[#FF6B2B] tabular-nums">
-                      {timer.seconds}
-                    </span>
-                    <span className="mt-1 block text-[10px] font-bold tracking-wider text-[#9E9E9E] uppercase">
-                      Detik
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* 3. Harga Rp99.000 Ketika Menerapkan Voucher */}
+              {/* 2. Tapi... Potongan Voucher RAV50 -> Rp99.000 */}
               <div
-                className={`mt-4 rounded-xl border px-4 py-5 text-center ${
+                className={`mt-4 rounded-xl border px-4 py-6 text-center ${
                   effectiveDiscountActive
-                    ? 'border-[#FF6B2B]/45 bg-gradient-to-b from-[#23140B] to-[#1B1009]'
-                    : 'border-dashed border-[#FF6B2B]/35 bg-[#1B1009]/80'
+                    ? 'border-[#FF6B2B]/40 bg-gradient-to-b from-[#23140B] to-[#141414]'
+                    : 'border-white/[0.1] bg-[#0E0E0E]'
                 }`}
               >
-                {effectiveDiscountActive ? (
-                  <>
-                    <p className="inline-flex items-center justify-center gap-1.5 text-xs font-extrabold tracking-[0.14em] text-[#FF8A4C] uppercase tabular-nums">
-                      <Check className="h-3.5 w-3.5 shrink-0 text-[#FF6B2B]" strokeWidth={3} />
-                      <span>Voucher {activeCode} aktif · Hemat {activeDiscountLabel}</span>
-                    </p>
-                    <p className="mt-2.5 text-xs font-semibold text-[#9E9E9E]">
-                      Dari harga khusus{' '}
-                      <span className="line-through tabular-nums">{PRICING.normalPriceLabel}</span>, cukup bayar:
-                    </p>
-                    <p className="text-orange-gradient mt-1 text-[clamp(2.85rem,11.5vw,3.85rem)] font-extrabold leading-none tracking-[-0.04em] tabular-nums">
-                      {activeFinalPriceLabel}
-                    </p>
-                    <p className="mt-3 text-sm font-semibold leading-[1.65] text-[#F5F5F5]">
-                      Gila, nggak sampai seratus ribu! Lebih murah dari sekali salah setting iklan atau ongkos jajan seminggu—tapi ilmunya bisa lo pakai terus buat bangun sistem jualan fashion sendiri.
-                    </p>
-                    <p className="mt-2.5 text-xs font-semibold text-[#FF8A4C]">
-                      Sekali bayar · Tanpa biaya bulanan · Gratis konsultasi WA
-                    </p>
-                  </>
+                <p className="text-sm font-bold text-[#CCCCCC]">Tapi...</p>
+                <p className="mt-1.5 text-xs font-medium text-[#9E9E9E]">
+                  Khusus buat lo yang masuk lewat halaman ini
+                </p>
+
+                <p className="mt-2.5 text-lg font-extrabold leading-snug text-white">
+                  Lo potong{' '}
+                  <span className="text-[#FF6B2B] tabular-nums">
+                    {effectiveDiscountActive ? activeDiscountLabel : VOUCHER.discountLabel}
+                  </span>{' '}
+                  dari harga akses
+                </p>
+
+                <p className="mt-4 text-xs font-medium text-[#9E9E9E]">Pakai kode voucher:</p>
+                <p
+                  className={`mt-1.5 pl-[0.26em] text-[clamp(1.65rem,6.5vw,2.1rem)] font-extrabold tracking-[0.26em] uppercase ${
+                    timer.isExpired
+                      ? 'text-[#9E9E9E] line-through decoration-[#CCCCCC]/75 decoration-2'
+                      : 'text-white'
+                  }`}
+                >
+                  {activeCode}
+                </p>
+
+                <p className="mt-4 text-xs font-medium text-[#9E9E9E]">harga jadi cuma</p>
+                <p
+                  className={`mt-1.5 text-[clamp(2.6rem,11vw,3.6rem)] font-extrabold leading-none tracking-[-0.03em] tabular-nums ${
+                    timer.isExpired
+                      ? 'text-[#FF8A4C]/75 line-through decoration-white/80 decoration-2'
+                      : 'text-orange-gradient'
+                  }`}
+                >
+                  {effectiveDiscountActive ? activeFinalPriceLabel : PRICING.promoPriceLabel}
+                </p>
+
+                {timer.isExpired ? (
+                  <p className="mt-4 text-xs font-bold leading-relaxed text-[#E5E5E5]">
+                    Masa berlaku kode ini buat lo udah lewat.
+                    <span className="block">Harga balik ke {PRICING.normalPriceLabel}.</span>
+                  </p>
                 ) : (
                   <>
-                    <p className="inline-flex items-center justify-center gap-1.5 text-xs font-extrabold tracking-[0.14em] text-[#FF8A4C] uppercase">
-                      <Ticket className="h-3.5 w-3.5 shrink-0 text-[#FF6B2B]" />
-                      <span>Harga Pakai Voucher {VOUCHER.code}</span>
+                    <div className="mt-4 flex items-center justify-center gap-2">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#9E9E9E]">
+                        <Clock className="h-3.5 w-3.5 text-[#FF6B2B]" />
+                        Berlaku selama:
+                      </span>
+                      <span className="rounded-lg border border-white/10 bg-[#141414] px-2.5 py-1 text-sm font-extrabold text-[#FF6B2B] tabular-nums">
+                        {timer.minutes}:{timer.seconds}
+                      </span>
+                    </div>
+
+                    <p className="mt-2.5 text-xs leading-relaxed text-[#CCCCCC]">
+                      Kalau masa berlaku lewat, harga balik ke{' '}
+                      <strong className="font-bold text-white tabular-nums">
+                        {PRICING.normalPriceLabel}
+                      </strong>
+                      .
                     </p>
-                    <p className="mt-2.5 text-xs font-semibold text-[#9E9E9E]">
-                      Potong {VOUCHER.discountLabel} dari{' '}
-                      <span className="line-through tabular-nums">{PRICING.normalPriceLabel}</span> jadi:
-                    </p>
-                    <p className="text-orange-gradient mt-1 text-[clamp(2.6rem,10.5vw,3.5rem)] font-extrabold leading-none tracking-[-0.04em] tabular-nums">
-                      {PRICING.promoPriceLabel}
-                    </p>
-                    <p className="mt-3 text-sm leading-[1.65] text-[#E5E5E5]">
-                      Masih belum kepasang? Klik{' '}
-                      <strong className="font-extrabold text-white">Pasang Voucher</strong> di bawah supaya lo nggak perlu bayar {PRICING.normalPriceLabel} dan langsung dapat harga {PRICING.promoPriceLabel}.
-                    </p>
-                    <p className="mt-2 text-xs font-semibold text-[#9E9E9E]">
-                      Sekali bayar · Tanpa biaya bulanan · Langsung siap praktik
-                    </p>
+
+                    {effectiveDiscountActive ? (
+                      <p className="mt-2 inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[#FF8A4C]">
+                        <Check className="h-3.5 w-3.5 shrink-0 text-[#FF6B2B]" strokeWidth={3} />
+                        <span>Voucher {activeCode} aktif · Tanpa biaya bulanan</span>
+                      </p>
+                    ) : (
+                      <p className="mt-2 text-xs font-semibold text-[#FF8A4C]">
+                        Klik <strong className="font-extrabold">Pasang Voucher</strong> di bawah untuk langsung pakai harga {PRICING.promoPriceLabel}.
+                      </p>
+                    )}
                   </>
                 )}
               </div>

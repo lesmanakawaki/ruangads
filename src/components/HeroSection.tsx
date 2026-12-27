@@ -9,6 +9,7 @@ import {
   MessageCircle,
   PlayCircle,
   ShoppingBag,
+  Ticket,
 } from 'lucide-react';
 import { formatRupiahId, type VerifiedVoucher } from '../config/checkout';
 import { FOLLOWER_HIGHLIGHT, INSTAGRAM_URL, PRICING, VOUCHER } from '../data/ruangAds';
@@ -186,36 +187,54 @@ export function HeroSection({
             </div>
           </div>
 
-          {/* Interactive offer bar — Rp149.000 -> Rp99.000 with RAV50 */}
+          {/* Interactive offer bar — Rp1.950.000 -> Rp149.000, Order Hari Ini Rp99.000 + Voucher RAV50 */}
           <button
             type="button"
             onClick={onGetAccess}
-            className="btn-orange-gradient mt-3.5 flex w-full cursor-pointer items-center justify-between rounded-[13px] px-4 py-3 text-left text-[#0A0A0A] hover:-translate-y-0.5"
+            className="btn-orange-gradient group mt-3.5 block w-full cursor-pointer rounded-[14px] p-3.5 text-left text-[#0A0A0A] hover:-translate-y-0.5 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B2B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]"
           >
-            <div>
-              {discountActive ? (
-                <>
-                  <p className="text-[11px] font-bold text-[#0A0A0A]/75 line-through tabular-nums">
-                    {PRICING.normalPriceLabel}
-                  </p>
-                  <p className="text-lg font-extrabold leading-tight tabular-nums">
-                    {activePriceLabel}
-                  </p>
-                </>
-              ) : (
-                <>
-                  <p className="text-[11px] font-bold text-[#0A0A0A]/80 uppercase">
-                    Harga Khusus · Jadi {PRICING.promoPriceLabel}
-                  </p>
-                  <p className="text-lg font-extrabold leading-tight tabular-nums">
-                    {PRICING.normalPriceLabel}
-                  </p>
-                </>
-              )}
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold tracking-tight text-[#0A0A0A]/70 line-through decoration-[#0A0A0A]/75 decoration-[1.5px] tabular-nums">
+                  {PRICING.estimatedValueTotalLabel}
+                </p>
+                <p className="mt-0.5 text-[18px] font-extrabold leading-none tracking-[-0.02em] text-[#0A0A0A] tabular-nums sm:text-[20px]">
+                  {PRICING.normalPriceLabel}
+                </p>
+              </div>
+
+              <div aria-hidden="true" className="h-9 w-px shrink-0 bg-[#0A0A0A]/20" />
+
+              <div className="text-right">
+                <p className="text-[10px] font-extrabold tracking-[0.12em] text-[#0A0A0A]/80 uppercase">
+                  Order Hari Ini
+                </p>
+                <p className="mt-0.5 text-[22px] font-extrabold leading-none tracking-[-0.03em] text-[#0A0A0A] tabular-nums sm:text-[24px]">
+                  {discountActive ? activePriceLabel : PRICING.promoPriceLabel}
+                </p>
+              </div>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-lg bg-[#0A0A0A]/15 px-3 py-1.5 text-[11px] font-extrabold tracking-wider text-[#0A0A0A]">
-              KODE: {VOUCHER.code}
-            </span>
+
+            <div className="mt-3 flex items-center justify-between gap-2.5 rounded-[10px] border border-dashed border-[#FF6B2B]/50 bg-[#0A0A0A] px-2.5 py-2 text-white shadow-sm sm:px-3">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#FF6B2B]/20 text-[#FF8A4C]">
+                  <Ticket className="h-3.5 w-3.5" />
+                </span>
+                <div className="flex min-w-0 items-baseline gap-1">
+                  <span className="text-[10px] font-bold tracking-[0.04em] text-[#9E9E9E] uppercase">
+                    Kode:
+                  </span>
+                  <span className="text-xs font-extrabold tracking-[0.08em] text-[#FF8A4C]">
+                    {VOUCHER.code}
+                  </span>
+                </div>
+              </div>
+
+              <span className="inline-flex shrink-0 items-center gap-1 border-l border-dashed border-white/15 pl-2.5 text-[11px] font-extrabold text-[#F5F5F5] sm:pl-3">
+                Hemat {VOUCHER.discountLabel}
+                <ArrowRight className="h-3.5 w-3.5 text-[#FF6B2B] transition-transform duration-200 group-hover:translate-x-0.5" />
+              </span>
+            </div>
           </button>
         </div>
 
