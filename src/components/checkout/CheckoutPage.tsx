@@ -19,7 +19,7 @@ import {
 } from '../../config/checkout';
 import { INSTAGRAM_URL, VOUCHER } from '../../data/ruangAds';
 import type { VoucherTimerState } from '../../hooks/useVoucherTimer';
-import { trackInitiateCheckout, trackViewContent } from '../../utils/metaPixel';
+import { trackInitiateCheckout } from '../../utils/metaPixel';
 import { CheckoutHeader } from './CheckoutHeader';
 import { CheckoutProductCard } from './CheckoutProductCard';
 import { BuyerForm, validateBuyerForm, type BuyerFormErrors, type BuyerFormValues } from './BuyerForm';
@@ -190,16 +190,8 @@ export function CheckoutPage({
     }
   }, [buyerValues]);
 
-  // Meta Pixel ViewContent + server checkout config load
+  // Server checkout config load
   useEffect(() => {
-    trackViewContent({
-      contentName: CHECKOUT_PRODUCT.name,
-      value:
-        voucherAllowed && landingVoucher
-          ? Math.max(0, CHECKOUT_PRODUCT.normalPrice - landingVoucher.discountAmount)
-          : CHECKOUT_PRODUCT.normalPrice,
-    });
-
     let active = true;
     fetch('/api/checkout/config')
       .then(async (res) => {
