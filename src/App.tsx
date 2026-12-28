@@ -90,7 +90,7 @@ export default function App() {
         ? Math.max(0, CHECKOUT_PRODUCT.normalPrice - appliedVoucher.discountAmount)
         : CHECKOUT_PRODUCT.normalPrice,
     });
-  }, [pathname]);
+  }, [pathname, voucherApplied, appliedVoucher]);
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
