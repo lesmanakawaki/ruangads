@@ -14,11 +14,13 @@ import { WhatsAppModal } from './components/WhatsAppModal';
 import { CheckoutPage } from './components/checkout/CheckoutPage';
 import { PaymentStatusPage } from './components/checkout/PaymentStatusPage';
 import {
+  CHECKOUT_PRODUCT,
   CHECKOUT_ROUTE,
   CHECKOUT_STATUS_ROUTE,
   type CouponSource,
   type VerifiedVoucher,
 } from './config/checkout';
+import { initMetaPixel, trackViewContent } from './utils/metaPixel';
 import { VOUCHER } from './data/ruangAds';
 import { useVoucherTimer } from './hooks/useVoucherTimer';
 
@@ -67,8 +69,27 @@ export default function App() {
   const [routeTransitioning, setRouteTransitioning] = useState(false);
   const transitionTimerRef = useRef<number | null>(null);
   const autoApplyAttemptedRef = useRef(false);
+  const landingViewContentSentRef = useRef(false);
 
   const voucherApplied = Boolean(appliedVoucher) && !timer.isExpired;
+
+  // Initialize Meta Pixel once for the whole SPA, regardless of the entry route.
+  useEffect(() => {
+    initMetaPixel();
+  }, []);
+
+  // Send landing-page ViewContent once when the homepage is visited in this app session.
+  useEffect(() => {
+    if (pathname !== '/' || landingViewContentSentRef.current) return;
+
+    landingViewContentSentRef.current = true;
+    trackViewContent({
+      contentName: CHECKOUT_PRODUCT.name,
+      value: voucherApplied && appliedVoucher
+        ? Math.max(0, CHECKOUT_PRODUCT.normalPrice - appliedVoucher.discountAmount)
+        : CHECKOUT_PRODUCT.normalPrice,
+    });
+  }, [pathname, voucherApplied, appliedVoucher]);
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
