@@ -69,7 +69,7 @@ export default function App() {
   const [routeTransitioning, setRouteTransitioning] = useState(false);
   const transitionTimerRef = useRef<number | null>(null);
   const autoApplyAttemptedRef = useRef(false);
-  const landingViewContentSentRef = useRef(false);
+  const previousPathnameRef = useRef<string | null>(null);
 
   const voucherApplied = Boolean(appliedVoucher) && !timer.isExpired;
 
@@ -78,18 +78,19 @@ export default function App() {
     initMetaPixel();
   }, []);
 
-  // Send landing-page ViewContent once when the homepage is visited in this app session.
+  // Send landing-page ViewContent once each time the SPA enters the homepage.
   useEffect(() => {
-    if (pathname !== '/' || landingViewContentSentRef.current) return;
+    const enteredHomepage = pathname === '/' && previousPathnameRef.current !== '/';
+    previousPathnameRef.current = pathname;
+    if (!enteredHomepage) return;
 
-    landingViewContentSentRef.current = true;
     trackViewContent({
       contentName: CHECKOUT_PRODUCT.name,
       value: voucherApplied && appliedVoucher
         ? Math.max(0, CHECKOUT_PRODUCT.normalPrice - appliedVoucher.discountAmount)
         : CHECKOUT_PRODUCT.normalPrice,
     });
-  }, [pathname, voucherApplied, appliedVoucher]);
+  }, [pathname]);
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
