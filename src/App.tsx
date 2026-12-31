@@ -294,11 +294,11 @@ export default function App() {
   }, []);
 
   const handleGoToCheckout = useCallback(() => {
-    const suffix = voucherApplied && appliedVoucher?.code
-      ? `?discount_code=${encodeURIComponent(appliedVoucher.code)}`
-      : '';
-    navigateTo(`${CHECKOUT_ROUTE}${suffix}`);
-  }, [navigateTo, voucherApplied, appliedVoucher]);
+  const suffix = voucherApplied && appliedVoucher?.code
+    ? `?discount_code=${encodeURIComponent(appliedVoucher.code)}`
+    : '';
+  window.location.assign(`https://ruang-ads.myscalev.com/checkout-form${suffix}`);
+}, [voucherApplied, appliedVoucher]);
 
   const handleGetAccess = useCallback(() => {
     handleGoToPricing();
